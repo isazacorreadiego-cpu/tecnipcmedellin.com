@@ -37,6 +37,11 @@
 - [Armamos tu PC](https://tecnipcmedellin.com/armamos-tu-pc): ensamble a la medida según el uso real del equipo.
 - [Componentes](https://tecnipcmedellin.com/componentes): SSD, tarjetas gráficas, procesadores, fuentes y refrigeración.
 - [Instalación de software](https://tecnipcmedellin.com/instalacion-de-software): Windows, Office, programas contables y de diseño.
+- [Mantenimiento de computadores](https://tecnipcmedellin.com/mantenimiento-de-computadores): limpieza interna, pasta térmica y prueba de temperaturas, en 4 a 8 horas.
+- [Cambio a disco SSD](https://tecnipcmedellin.com/cambio-a-ssd): migración de Windows, programas y archivos el mismo día.
+- [Recuperación de datos](https://tecnipcmedellin.com/recuperacion-de-datos): archivos borrados, discos formateados por error y discos que no montan.
+- [Reparación de portátiles](https://tecnipcmedellin.com/reparacion-de-portatiles): pantalla, teclado, bisagras, carga y placa, con tiempos por tipo de falla.
+- [Soporte para empresas](https://tecnipcmedellin.com/soporte-para-empresas): plan mensual para oficinas de 5 a 50 equipos.
 - [Contacto](https://tecnipcmedellin.com/contacto): canales de atención y recogida del equipo.
 
 ## Guías de diagnóstico
