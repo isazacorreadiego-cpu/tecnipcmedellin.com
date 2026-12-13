@@ -1472,3 +1472,34 @@ a.contacto-item:active { background: var(--linea); }
   body { background: #fff; color: #000; }
   .garantia, .tarjeta--foto { background: #fff; color: #000; }
 }
+
+/* --- Portada de diseño de páginas web ----------------------------------- */
+/* La foto deja libre la zona oscura de la izquierda para el texto. */
+.portada-web { position: relative; background: #020d3a; color: #fff; overflow: hidden; }
+.portada-web__foto img { display: block; width: 100%; height: auto; }
+.portada-web__texto h1, .portada-web__texto .entradilla { color: #fff; }
+.portada-web__texto .migas, .portada-web__texto .migas a, .portada-web__texto .migas li { color: #b9c6ee; }
+.portada-web__texto .boton--linea { color: #fff; border-color: #fff; }
+.portada-web__precio { font-size: var(--t-xl); margin: 0.8rem 0; }
+.portada-web__texto .acciones { margin-top: 1.6rem; }
+@media (min-width: 901px) {
+  .portada-web { display: grid; min-height: clamp(34rem, 52vw, 46rem); align-items: center; }
+  .portada-web__foto { position: absolute; inset: 0; }
+  .portada-web__foto img { height: 100%; object-fit: cover; object-position: right bottom; }
+  .portada-web .envoltura { position: relative; width: 100%; }
+  .portada-web__texto { max-width: 26rem; padding-block: 3rem; }
+}
+@media (min-width: 901px) and (max-width: 1200px) {
+  .portada-web__foto::after { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, #020d3a 25%, rgba(2,13,58,0) 65%); }
+}
+@media (max-width: 900px) {
+  .portada-web { display: flex; flex-direction: column; text-align: center; }
+  .portada-web__foto { order: 1; }
+  .portada-web .envoltura { padding-block: 2.5rem 0.5rem; }
+  .portada-web__texto .acciones, .portada-web__texto .migas ol { justify-content: center; }
+  .portada-web__texto .entradilla { margin-inline: auto; }
+}
+/* Tarjeta destacada del servicio web en el inicio, fuera de la reja */
+.servicios + .tarjeta--foto { margin-top: 1rem; }
+.tarjeta--foto a.boton--principal { color: #fff; }
