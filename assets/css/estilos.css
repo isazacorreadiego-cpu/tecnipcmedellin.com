@@ -242,6 +242,12 @@ main > section:nth-of-type(even):not(.portada) {
 }
 .menu .boton:hover { color: #fff; }
 .menu .boton svg { width: 14px; height: 14px; }
+@media (min-width: 1041px) {
+  .menu a { white-space: nowrap; }
+}
+@media (min-width: 1041px) and (max-width: 1200px) {
+  .menu { gap: 1.15rem; }
+}
 
 .boton-menu {
   display: none;
