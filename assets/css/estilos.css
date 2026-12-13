@@ -303,7 +303,9 @@ main > section:nth-of-type(even):not(.portada) {
   color: var(--azul);
 }
 
-.boton--ancho { width: 100%; }
+/* El botón a todo el ancho puede partir en dos líneas: en celular un texto
+   largo no cabe en una sola y se recortaba. */
+.boton--ancho { width: 100%; white-space: normal; text-align: center; }
 
 .acciones { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
