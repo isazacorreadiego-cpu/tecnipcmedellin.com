@@ -210,6 +210,7 @@ function activarFormulario() {
       'Lo que pasa: ' + (d.get('detalle') || '—')
     ].join('\n');
 
+    medirWhatsApp('formulario');
     window.open(enlaceWhatsApp(mensaje), '_blank', 'noopener');
 
     const aviso = uno('#aviso-forma');
@@ -221,10 +222,43 @@ function activarFormulario() {
 }
 
 /* --------------------------------------------------------------------------
+   Medición de WhatsApp en Google Analytics (evento "clic_whatsapp").
+   -------------------------------------------------------------------------- */
+function medirWhatsApp(origen) {
+  if (typeof window.gtag !== 'function') return;
+  window.gtag('event', 'clic_whatsapp', { origen: origen });
+}
+
+function activarMedicion() {
+  document.addEventListener('click', (e) => {
+    const enlace = e.target.closest('a[href^="https://wa.me/"]');
+    if (!enlace) return;
+    const zona = enlace.closest('.pie') ? 'pie'
+      : enlace.closest('.barra') ? 'barra'
+      : 'contenido';
+    medirWhatsApp(zona);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Vista local con doble clic: desde el disco, "/servicios" no existe, así
+   que los enlaces internos se devuelven al archivo .html. En internet no corre.
+   -------------------------------------------------------------------------- */
+function ajustarEnlacesLocales() {
+  if (location.protocol !== 'file:') return;
+  todos('a[href^="/"]').forEach((a) => {
+    const [ruta, ancla] = a.getAttribute('href').slice(1).split('#');
+    a.setAttribute('href', (ruta || 'index') + '.html' + (ancla ? '#' + ancla : ''));
+  });
+}
+
+/* --------------------------------------------------------------------------
    10. Arranque
    -------------------------------------------------------------------------- */
 function iniciar() {
   limpiarDireccion();
+  ajustarEnlacesLocales();
+  activarMedicion();
   pintarDatosNegocio();
   activarBarra();
   activarDiagnostico();
